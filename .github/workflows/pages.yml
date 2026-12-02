@@ -63,6 +63,7 @@ jobs:
           PY
           mkdir -p public/reports
           cp -r assets index.html .nojekyll public/
+          cp Tax_Deductions_2026.html public/
           cp reports/*.html public/reports/
           if [ -d weekly-breadth ]; then cp -r weekly-breadth public/; fi
           if [ -d equity-analysis ]; then cp -r equity-analysis public/; fi
@@ -82,7 +83,7 @@ jobs:
           BASE: ${{ steps.deploy.outputs.page_url }}
         run: |
           report=$(ls reports/FazDane_Daily_Market_Dashboard_????-??-??.html | sort | tail -1)
-          for path in index.html "$report"; do
+          for path in index.html "$report" Tax_Deductions_2026.html; do
             curl -fsSL --retry 5 --retry-all-errors "${BASE%/}/$path?run=$GITHUB_RUN_ID" -o /tmp/live
             cmp "$path" /tmp/live
             echo "- [$path](${BASE%/}/$path)" >> "$GITHUB_STEP_SUMMARY"
