@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FazDane Analytics — Weekly Breadth Analysis | December 4, 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0b0f17;
+  --surface: #111622;
+  --surface2:#171e2e;
+  --border:  #1e2a40;
+  --accent:  #00d4a0;
+  --accent2: #2979ff;
+  --gold:    #f0b429;
+  --red:     #ff4f5e;
+  --text:    #dce8f5;
+  --muted:   #6b7fa3;
+  --fh: 'Syne', sans-serif;
+  --fb: 'DM Sans', sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);
+  font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+.topbar{height:3px;background:linear-gradient(90deg,var(--accent2),var(--accent));margin-bottom:48px;border-radius:2px}
+.header{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:36px;text-align:center}
+.header img.logo{width:200px;filter:drop-shadow(0 0 18px rgba(0,212,160,0.18))}
+.header h1{font-family:var(--fh);font-size:clamp(1.4rem,4vw,2rem);font-weight:800;
+  letter-spacing:-0.02em;color:#fff;line-height:1.15}
+.header .sub{font-size:.9rem;color:var(--muted);font-weight:400;letter-spacing:.04em}
+.header .dateline{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,212,160,.08);border:1px solid rgba(0,212,160,.25);
+  border-radius:100px;padding:5px 16px;font-size:.78rem;font-weight:500;
+  color:var(--accent);letter-spacing:.05em;text-transform:uppercase}
+.header .dateline::before{content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.divider{border:none;border-top:1px solid var(--border);margin:32px 0}
+.divider.accent{border-top-color:var(--accent);opacity:.4}
+.section-label{font-family:var(--fh);font-size:.65rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.levels-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  border:1px solid var(--accent);border-radius:10px;overflow:hidden;margin-bottom:36px}
+.level-cell{background:var(--surface);padding:14px 8px;text-align:center;
+  border-right:1px solid var(--border);transition:background .2s}
+.level-cell:last-child{border-right:none}
+.level-cell:hover{background:var(--surface2)}
+.lc-label{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.lc-value{font-family:var(--fh);font-size:1.2rem;font-weight:700;color:var(--accent)}
+.lc-sub{font-size:.62rem;color:var(--muted);margin-top:4px;font-style:italic}
+h2{font-family:var(--fh);font-size:1rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);margin:36px 0 12px;
+  display:flex;align-items:center;gap:10px}
+h2::after{content:'';flex:1;height:1px;background:var(--border)}
+p{font-size:.95rem;color:var(--text);margin-bottom:14px;text-align:justify}
+strong{color:#fff;font-weight:500}
+.hl-green{color:var(--accent);font-weight:500}
+.hl-red{color:var(--red);font-weight:500}
+.hl-gold{color:var(--gold);font-weight:500}
+.hl-blue{color:var(--accent2);font-weight:500}
+.bullets{list-style:none;margin:0 0 16px;display:flex;flex-direction:column;gap:10px}
+.bullets li{padding-left:20px;position:relative;font-size:.93rem;color:var(--text)}
+.bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:.8rem;top:2px}
+.chart-wrap{background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;margin:16px 0 8px}
+.chart-wrap img,.chart-wrap svg{width:100%;display:block}
+.chart-caption{font-size:.75rem;color:var(--muted);font-style:italic;
+  text-align:center;padding:10px 16px 14px;background:var(--surface);
+  border-top:1px solid var(--border);line-height:1.5}
+.zones-table{width:100%;border-collapse:collapse;margin:16px 0;
+  border:1px solid var(--accent2);border-radius:10px;overflow:hidden;font-size:.88rem}
+.zones-table thead tr{background:var(--surface2)}
+.zones-table thead th{padding:10px 14px;text-align:left;font-family:var(--fh);
+  font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--border)}
+.zones-table tbody tr{background:var(--surface);border-bottom:1px solid var(--border)}
+.zones-table tbody tr:nth-child(even){background:var(--surface2)}
+.zones-table tbody tr:last-child{border-bottom:none}
+.zones-table td{padding:11px 14px;vertical-align:top;color:var(--text)}
+.zones-table td.priority-high,.priority-high{color:var(--accent);font-weight:600}
+.zones-table td.priority-med,.priority-med{color:var(--gold);font-weight:600}
+.zones-table td.priority-cond,.priority-cond{color:var(--muted);font-weight:500}
+.price-cell{font-family:var(--fh);color:#fff;font-size:.95rem}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.sum-card{background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:16px 18px;border-left:3px solid var(--accent);
+  transition:transform .15s}
+.sum-card:hover{transform:translateY(-2px)}
+.sum-card.red{border-left-color:var(--red)}
+.sum-card.gold{border-left-color:var(--gold)}
+.sum-card.blue{border-left-color:var(--accent2)}
+.sum-card.green{border-left-color:var(--accent)}
+.sc-title{font-family:var(--fh);font-size:.75rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.sum-card.red  .sc-title{color:var(--red)}
+.sum-card.gold .sc-title{color:var(--gold)}
+.sum-card.blue .sc-title{color:var(--accent2)}
+.sum-card.green .sc-title{color:var(--accent)}
+.sum-card p{font-size:.83rem;color:var(--muted);margin:0;text-align:left}
+.fd-ticker-row{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap;justify-content:center}
+.fd-ticker{display:inline-flex;align-items:center;gap:6px;background:var(--surface);
+  border:0.5px solid var(--border);border-radius:6px;padding:5px 12px;
+  font-size:12px;font-weight:500;color:var(--text)}
+.fd-ticker .sym{color:var(--accent2);font-weight:500}
+.arrow-up,.val-up{color:var(--accent)}
+.arrow-dn,.val-dn{color:var(--red)}
+.fd-session-badge{display:inline-flex;align-items:center;gap:5px;
+  background:rgba(41,121,255,.1);border:0.5px solid rgba(41,121,255,.25);
+  border-radius:6px;padding:5px 12px;font-size:11px;font-weight:400;
+  color:var(--accent2);letter-spacing:.04em;text-transform:uppercase}
+.fd-bottom-bar{background:#0d1320;border-top:0.5px solid var(--border);
+  padding:10px 40px;display:flex;align-items:center;justify-content:space-between;
+  border-radius:8px;margin-bottom:28px}
+.fd-author{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:.04em}
+.fd-author strong{color:var(--accent);font-weight:500}
+.fd-read-time{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.fd-cat-pills{display:flex;gap:6px}
+.fd-pill{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:100px;border:0.5px solid}
+.fd-pill.futures{color:var(--accent2);border-color:rgba(41,121,255,.35);background:rgba(41,121,255,.08)}
+.fd-pill.technical{color:var(--gold);border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.08)}
+.fd-pill.swing{color:var(--accent);border-color:rgba(0,212,160,.35);background:rgba(0,212,160,.08)}
+.fd-pill.options{color:var(--red);border-color:rgba(255,79,94,.35);background:rgba(255,79,94,.08)}
+.fd-pill.macro{color:var(--muted);border-color:rgba(107,127,163,.35);background:rgba(107,127,163,.08)}
+.disclaimer{background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:18px 22px;margin-top:40px}
+.disclaimer p{font-size:.75rem;color:var(--muted);text-align:center;margin:0;line-height:1.6}
+.footer{text-align:center;margin-top:40px;font-size:.72rem;color:var(--muted);letter-spacing:.05em}
+.footer span{color:var(--accent)}
+.logo-badge{background:#fff;border-radius:14px;padding:12px 22px;box-shadow:0 0 0 1px rgba(0,212,160,.25),0 0 28px rgba(0,212,160,.15)}
+.logo-badge img.logo{display:block;width:230px;max-width:60vw;height:auto;filter:none}
+.brand-lockup{font-family:var(--fh);font-weight:800;font-size:1.05rem;letter-spacing:.22em;
+  text-transform:uppercase;color:#fff}
+.brand-lockup b{color:var(--accent);font-weight:800}
+.wow-up{color:var(--accent);font-weight:500}.wow-dn{color:var(--red);font-weight:500}
+.source{font-size:.72rem;color:var(--muted);margin-top:-6px}
+@media(max-width:600px){
+  .levels-grid{grid-template-columns:repeat(3,1fr)}
+  .summary-grid{grid-template-columns:1fr}
+  .zones-table{font-size:.8rem}
+  .zones-table td,.zones-table th{padding:8px 6px;overflow-wrap:anywhere}
+  .zones-table{font-size:.74rem;table-layout:fixed}
+  .price-cell{font-size:.8rem}
+  .wrap{padding:32px 16px 60px}
+  .fd-bottom-bar{flex-direction:column;gap:8px;padding:12px 20px}
+  p{text-align:left}
+}
+.zones-table td.sig-bull{color:var(--accent);font-weight:600}.zones-table td.sig-bear{color:var(--red);font-weight:600}.zones-table td.sig-neu{color:var(--gold);font-weight:600}.zones-table td.sig-na{color:var(--muted);font-style:italic}
+
+.sig-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 8px}
+.sig-tile{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--muted);border-radius:8px;padding:8px 8px 7px;min-width:0}
+.sig-tile:hover{background:var(--surface2)}
+.sig-tile .st-n{font-family:var(--fh);font-size:.62rem;color:var(--muted);letter-spacing:.1em}
+.sig-tile .st-t{font-size:.74rem;color:var(--text);font-weight:500;line-height:1.25;overflow-wrap:anywhere}
+.sig-tile .st-s{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sig-tile.bear{border-top-color:var(--red)}.sig-tile.bear .st-s{color:var(--red)}
+.sig-tile.neu{border-top-color:var(--gold)}.sig-tile.neu .st-s{color:var(--gold)}
+.sig-tile.bull{border-top-color:var(--accent)}.sig-tile.bull .st-s{color:var(--accent)}
+.ci-group{margin-top:26px}
+.ci-group-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:8px;margin-bottom:4px}
+.ci-group-h span{font-family:var(--fh);font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2)}
+.ci-group-h em{font-size:.8rem;color:var(--muted)}
+.ci-card{display:grid;grid-template-columns:1.2fr 1fr;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:14px 0;scroll-margin-top:16px}
+.ci-card.wide{grid-template-columns:1fr}
+.ci-img{background:#0b0f17;display:flex;align-items:center;justify-content:center;border-right:1px solid var(--border)}
+.ci-card.wide .ci-img{border-right:none;border-bottom:1px solid var(--border);background:#fff}
+.ci-img img{width:100%;display:block}
+.ci-img.sm{background:#fff}
+.ci-body{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.ci-head{display:flex;align-items:center;gap:10px}
+.ci-head h3{font-family:var(--fh);font-size:.92rem;font-weight:700;color:#fff;line-height:1.3;flex:1;margin:0}
+.ci-num{font-family:var(--fh);font-weight:800;font-size:.72rem;color:var(--bg);background:var(--accent2);border-radius:6px;padding:3px 7px}
+.ci-sig{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:100px;border:1px solid;white-space:nowrap}
+.ci-sig.bear{color:var(--red);border-color:rgba(255,79,94,.4);background:rgba(255,79,94,.1)}
+.ci-sig.neu{color:var(--gold);border-color:rgba(240,180,41,.4);background:rgba(240,180,41,.1)}
+.ci-sig.bull{color:var(--accent);border-color:rgba(0,212,160,.4);background:rgba(0,212,160,.1)}
+.ci-stats{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--fh);font-size:.7rem;font-weight:600;color:var(--text);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:3px 8px}
+.ci-insight{font-size:.88rem;line-height:1.6;margin:0;text-align:left}
+.ci-watch{font-size:.8rem;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 10px;line-height:1.5}
+.ci-watch b{display:block;font-family:var(--fh);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+@media(max-width:700px){.ci-card{grid-template-columns:1fr}.ci-img{border-right:none;border-bottom:1px solid var(--border)}.sig-strip{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:420px){.sig-strip{grid-template-columns:repeat(3,1fr)}}
+.back{display:inline-block;font-size:.75rem;color:var(--muted);text-decoration:none;margin-bottom:18px;letter-spacing:.04em}.back:hover{color:var(--accent)}</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+<a class="back" href="../index.html">← FazDane archive</a>
+
+  <header class="header">
+    <div class="logo-badge"><img class="logo" src="../assets/fazdane-logo.svg" alt="FazDane Analytics"></div>
+    <h1>Weekly Breadth: Breadth Holds the Rebound as AI Wobbles and a Fed Hike Looms</h1>
+    <p class="sub">Week of Nov 30 – Dec 4, 2026 · S&amp;P 500 · Nasdaq · Russell 2000 · VIX Complex · Breadth Chart Set</p>
+    <div class="dateline">December 4, 2026 | Weekly Close</div>
+    <div class="fd-ticker-row">
+      <div class="fd-ticker"><span class="sym">SPX</span><span>7,297.07</span><span class="arrow-dn">▼</span><span class="val-dn">−0.01% wk</span></div>
+      <div class="fd-ticker"><span class="sym">NASDAQ</span><span>24,186.78</span><span class="arrow-up">▲</span><span class="val-up">+0.24% wk</span></div>
+      <div class="fd-ticker"><span class="sym">DOW</span><span>50,760.79</span><span class="arrow-dn">▼</span><span class="val-dn">−0.03% wk</span></div>
+      <div class="fd-ticker"><span class="sym">RUT</span><span>2,772.90</span><span class="arrow-up">▲</span><span class="val-up">+0.82% wk</span></div>
+      <div class="fd-ticker"><span class="sym">VIX</span><span class="val-up">21.67</span><span class="arrow-up">▼</span><span class="val-up">−9.0% wk</span></div>
+      <div class="fd-ticker"><span class="sym">F&amp;G</span><span style="color:var(--gold)">39.83</span></div>
+      <div class="fd-session-badge">Breadth Regime: Improving · Scorecard +2</div>
+    </div>
+  </header>
+
+  <div class="fd-bottom-bar">
+    <div class="fd-author">By &nbsp;<strong>FazDane Analytics</strong></div>
+    <div class="fd-cat-pills">
+      <span class="fd-pill technical">Breadth</span>
+      <span class="fd-pill options">Volatility</span>
+      <span class="fd-pill macro">Macro</span>
+    </div>
+    <div class="fd-read-time">~6 min read</div>
+  </div>
+
+  <hr class="divider accent">
+
+  <div class="section-label">Internals at a Glance</div>
+  <div class="levels-grid">
+    <div class="level-cell">
+      <div class="lc-label">% &gt; 50-Day</div>
+      <div class="lc-value" style="color:var(--gold)">38.4%</div>
+      <div class="lc-sub">32nd pctile · was 38.1%</div>
+    </div>
+    <div class="level-cell">
+      <div class="lc-label">% &gt; 200-Day</div>
+      <div class="lc-value" style="color:var(--gold)">34.7%</div>
+      <div class="lc-sub">22nd pctile · was 35.1%</div>
+    </div>
+    <div class="level-cell">
+      <div class="lc-label">$NYSI</div>
+      <div class="lc-value" style="color:var(--accent)">−433</div>
+      <div class="lc-sub">above its 50-day MA · +152 wk</div>
+    </div>
+    <div class="level-cell">
+      <div class="lc-label">VIX / VIX3M</div>
+      <div class="lc-value" style="color:var(--accent)">0.9614</div>
+      <div class="lc-sub">contango · day 6</div>
+    </div>
+    <div class="level-cell">
+      <div class="lc-label">Fear &amp; Greed</div>
+      <div class="lc-value" style="color:var(--gold)">39.83</div>
+      <div class="lc-sub">fear · was 24.89</div>
+    </div>
+  </div>
+
+  <h2>Weekly Summary</h2>
+  <p>A flat headline hid a firmer market underneath. The S&amp;P 500 closed at 7,297.07, down just <span class="hl-gold">0.01%</span>, after gaining early in the week and then dropping 1.5% on Friday. The Nasdaq Composite eked out +0.24%, the Dow −0.03%, and the Russell 2000 led with <span class="hl-green">+0.82%</span>. Friday's selloff came from AI: the Wall Street Journal reported that OpenAI's annualized revenue has been flat at about $50B for two months, and with roughly $750B of computing commitments, its suppliers sold off. The chip index lost 6.4% on Friday. The same morning, November payrolls unexpectedly fell by 6,000. Microsoft and Nvidia together lost about $600B in market value, roughly 1% of the S&amp;P, while the equal-weight S&amp;P gained 0.7% and eight of 11 sectors rose.</p>
+  <p>Breadth held last week's gains rather than extending them. Stocks above their 50-day average were steady at <span class="hl-gold">38.4%</span>, and the composite eased from the 49th to the <span class="hl-gold">41st percentile</span> (still "middling"). The StockCharts set kept improving: $NYSI crossed above its 50-day average, logged its first weekly gain since the selloff, and $SPX and $NDX both have active P&amp;F double-top buy signals, with $NDX breaking out on Dec 1. The NYSE bullish percent upgraded from Bear Confirmed to Bear Correction, and $BPSPX reached 61.6. The one warning is tech: $BPNDX reversed down from 76 into an O column, a P&amp;F bear alert. The scorecard rose to <span class="hl-green">+2</span> (Improving). Wednesday's Fed decision, with a quarter-point hike almost fully priced, is the next test.</p>
+
+<h2>Chart-by-Chart Breadth Insights</h2>
+<p>All 14 charts in the FazDane chart set were captured from StockCharts and MacroMicro at the Dec 4 close. Each chart is shown with what it reads, what it means and what to watch next. Tally: <span class="hl-red">1 bearish</span>, <span class="hl-gold">7 neutral</span>, <span class="hl-green">6 bullish</span>.</p>
+<div class="sig-strip">
+<a class="sig-tile bull" href="#ci-nysi-daily"><span class="st-n">01</span><span class="st-t">$NYSI daily</span><span class="st-s">Bullish</span></a>
+<a class="sig-tile neu" href="#ci-nysi-weekly"><span class="st-n">02</span><span class="st-t">$NYSI weekly</span><span class="st-s">Neutral</span></a>
+<a class="sig-tile neu" href="#ci-nyhl"><span class="st-n">03</span><span class="st-t">$NYHL</span><span class="st-s">Neutral</span></a>
+<a class="sig-tile bull" href="#ci-bpspx"><span class="st-n">04</span><span class="st-t">$BPSPX</span><span class="st-s">Bullish</span></a>
+<a class="sig-tile neu" href="#ci-bpnya"><span class="st-n">05</span><span class="st-t">$BPNYA</span><span class="st-s">Neutral</span></a>
+<a class="sig-tile bear" href="#ci-bpndx"><span class="st-n">06</span><span class="st-t">$BPNDX</span><span class="st-s">Bearish</span></a>
+<a class="sig-tile bull" href="#ci-spx-pnf"><span class="st-n">07</span><span class="st-t">$SPX</span><span class="st-s">Bullish</span></a>
+<a class="sig-tile bull" href="#ci-ndx-pnf"><span class="st-n">08</span><span class="st-t">$NDX</span><span class="st-s">Bullish</span></a>
+<a class="sig-tile bull" href="#ci-nya"><span class="st-n">09</span><span class="st-t">$NYA</span><span class="st-s">Bullish</span></a>
+<a class="sig-tile neu" href="#ci-indexes"><span class="st-n">10</span><span class="st-t">$NDX · $SPX · IWM · $VIX</span><span class="st-s">Neutral</span></a>
+<a class="sig-tile bull" href="#ci-sectors"><span class="st-n">11</span><span class="st-t">S&P Sector ETFs</span><span class="st-s">Bullish</span></a>
+<a class="sig-tile neu" href="#ci-vix"><span class="st-n">12</span><span class="st-t">$VIX</span><span class="st-s">Neutral</span></a>
+<a class="sig-tile neu" href="#ci-cpce"><span class="st-n">13</span><span class="st-t">$CPCE</span><span class="st-s">Neutral</span></a>
+<a class="sig-tile neu" href="#ci-fear-greed"><span class="st-n">14</span><span class="st-t">CNN Fear & Greed Index</span><span class="st-s">Neutral</span></a>
+</div>
+<div class="ci-group"><div class="ci-group-h"><span>Breadth Momentum</span><em>Is the average stock gaining or losing ground?</em></div>
+<article class="ci-card" id="ci-nysi-daily">
+  <div class="ci-img"><img src="img/2026-12-04/nysi-daily.jpg" alt="$NYSI — McClellan Summation (daily) chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">01</span><h3>$NYSI — McClellan Summation (daily)</h3><span class="ci-sig bull">Bullish</span></div>
+    <div class="ci-stats"><span class="chip">−433.13</span><span class="chip">Δ +24.80</span><span class="chip">MA50 −560.29</span><span class="chip">MA200 +15.65</span><span class="chip">RSI 55.8</span></div>
+    <p class="ci-insight">Last week's trigger was hit. The Summation Index climbed about 150 points this week and closed above its 50-day average (−560), and the stochastic is pinned at 100. Even on Friday's AI selloff the index added 25 points. The intermediate low from the Nov 20 washout is now confirmed on the daily chart.</p>
+    <div class="ci-watch"><b>Watch next</b>Keep holding above the 50-day average (about −560). The next milestone is a cross back above zero, still about 430 points away.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-nysi-weekly">
+  <div class="ci-img"><img src="img/2026-12-04/nysi-weekly.jpg" alt="$NYSI — McClellan Summation (weekly) chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">02</span><h3>$NYSI — McClellan Summation (weekly)</h3><span class="ci-sig neu">Neutral</span></div>
+    <div class="ci-stats"><span class="chip">−433.13</span><span class="chip">Week Δ +151.93</span><span class="chip">MA50 +89.09</span><span class="chip">MA200 +260.59</span><span class="chip">RSI 42.6</span></div>
+    <p class="ci-insight">This is the first weekly gain since the selloff, a +152 green bar that confirms the daily turn. The weekly stochastic has crossed up from the floor. The index is still about 520 points under its 50-week average, so the long-term breadth trend remains damaged.</p>
+    <div class="ci-watch"><b>Watch next</b>Two or three more green weekly bars. A cross above the 50-week average (about +89) would be the higher-conviction buy.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-nyhl">
+  <div class="ci-img"><img src="img/2026-12-04/nyhl.jpg" alt="$NYHL — NYSE New Highs minus New Lows chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">03</span><h3>$NYHL — NYSE New Highs minus New Lows</h3><span class="ci-sig neu">Neutral</span></div>
+    <div class="ci-stats"><span class="chip">−17</span><span class="chip">Δ +46</span><span class="chip">Mid band −169.15</span><span class="chip">Lower band −481.78</span><span class="chip">RSI 55.5</span></div>
+    <p class="ci-insight">Net new lows stayed small all week, holding between roughly −60 and 0, well above the 20-day midline. Highs still have not taken the lead, though. thetrading.tools' 10-day NH-NL improved from the 4th to the 17th percentile, but it is still negative.</p>
+    <div class="ci-watch"><b>Watch next</b>A run of positive readings. Friday's AI selloff did not push new lows back up, which is a good sign.</div>
+  </div>
+</article>
+</div>
+<div class="ci-group"><div class="ci-group-h"><span>Participation</span><em>How many stocks are back on point-and-figure buy signals?</em></div>
+<article class="ci-card" id="ci-bpspx">
+  <div class="ci-img"><img src="img/2026-12-04/bpspx.jpg" alt="$BPSPX — S&P 500 Bullish Percent chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">04</span><h3>$BPSPX — S&P 500 Bullish Percent</h3><span class="ci-sig bull">Bullish</span></div>
+    <div class="ci-stats"><span class="chip">61.60</span><span class="chip">Δ +1.40</span><span class="chip">Status: Bear Correction (Nov 30)</span><span class="chip">X column 36 → 62</span></div>
+    <p class="ci-insight">The S&P bullish percent extended its X column to 61.6, above last week's 50 trigger and more than double the November low. Six in ten S&P members are back on P&F buy signals. StockCharts still labels the status Bear Correction, dated Nov 30.</p>
+    <div class="ci-watch"><b>Watch next</b>The status flipping to Bull Confirmed. A 3-box reversal into an O column (below about 56) would be the first warning.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-bpnya">
+  <div class="ci-img"><img src="img/2026-12-04/bpnya.jpg" alt="$BPNYA — NYSE Bullish Percent chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">05</span><h3>$BPNYA — NYSE Bullish Percent</h3><span class="ci-sig neu">Neutral</span></div>
+    <div class="ci-stats"><span class="chip">48.12</span><span class="chip">Δ +0.96</span><span class="chip">Bear Correction Dec 1 (was Bear Confirmed)</span><span class="chip">X column</span></div>
+    <p class="ci-insight">The broad NYSE gauge upgraded from Bear Confirmed to Bear Correction on Dec 1 and sits at 48. Participation is broadening beyond the large caps, in line with the equal-weight S&P beating the cap-weight index again.</p>
+    <div class="ci-watch"><b>Watch next</b>A move above the prior X-column high (about 54) would give a broad-market bull signal.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-bpndx">
+  <div class="ci-img"><img src="img/2026-12-04/bpndx.jpg" alt="$BPNDX — Nasdaq-100 Bullish Percent chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">06</span><h3>$BPNDX — Nasdaq-100 Bullish Percent</h3><span class="ci-sig bear">Bearish</span></div>
+    <div class="ci-stats"><span class="chip">70.00</span><span class="chip">Δ −7.00</span><span class="chip">Reversed down from 76</span><span class="chip">O column</span></div>
+    <p class="ci-insight">The tech bullish percent swung from 29 to 76 in under two weeks, then reversed into an O column at 70 as Friday's AI selloff hit chips. By the P&F rule, a reversal down from above 70 is a bear alert. Tech participation went from washed out to stretched very quickly.</p>
+    <div class="ci-watch"><b>Watch next</b>Holding 64–66 would make this a normal pullback. A drop below 60 would say the tech bounce is rolling over.</div>
+  </div>
+</article>
+</div>
+<div class="ci-group"><div class="ci-group-h"><span>Price Structure</span><em>What do the trend charts say about support and objectives?</em></div>
+<article class="ci-card wide" id="ci-spx-pnf">
+  <div class="ci-img"><img src="img/2026-12-04/spx-pnf.jpg" alt="$SPX — Point & Figure chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">07</span><h3>$SPX — Point & Figure</h3><span class="ci-sig bull">Bullish</span></div>
+    <div class="ci-stats"><span class="chip">Close 7,297.07 (−1.47%)</span><span class="chip">Double Top Breakout Nov 27 (active)</span><span class="chip">Bullish objective 8,249 (tentative)</span><span class="chip">X column high 7,400</span></div>
+    <p class="ci-insight">The Nov 27 double-top buy signal is intact, and the column extension raised the tentative bullish objective to 8,249. The X column reached 7,400 this week, right below the red bearish resistance line near 7,450–7,500. Friday's 109-point drop did not reverse the column; a reversal needs a close below about 7,250.</p>
+    <div class="ci-watch"><b>Watch next</b>A close above 7,500 clears the resistance line. A drop to 7,250 or lower would reverse into an O column and weaken the buy.</div>
+  </div>
+</article>
+<article class="ci-card wide" id="ci-ndx-pnf">
+  <div class="ci-img"><img src="img/2026-12-04/ndx-pnf.jpg" alt="$NDX — Point & Figure chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">08</span><h3>$NDX — Point & Figure</h3><span class="ci-sig bull">Bullish</span></div>
+    <div class="ci-stats"><span class="chip">Close 26,895.39 (−2.59%)</span><span class="chip">Double Top Breakout Dec 1</span><span class="chip">Bullish objective 32,999 (tentative)</span><span class="chip">X column to 27,500</span></div>
+    <p class="ci-insight">The Nasdaq-100 caught up with the S&P: a double-top breakout on Dec 1 replaced last week's open bearish objective (22,501) with a tentative bullish objective of 32,999. Friday's 716-point drop came back into the 26,800–27,000 area but did not reverse the column.</p>
+    <div class="ci-watch"><b>Watch next</b>Holding 26,500 keeps the buy signal intact. Below 26,000 would reverse the column and put the breakout in doubt.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-nya">
+  <div class="ci-img"><img src="img/2026-12-04/nya.jpg" alt="$NYA — NYSE Composite since 2000 chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">09</span><h3>$NYA — NYSE Composite since 2000</h3><span class="ci-sig bull">Bullish</span></div>
+    <div class="ci-stats"><span class="chip">24,007.35 (−0.14%)</span><span class="chip">BB 22,860 / 23,877 / 24,894</span><span class="chip">RSI 52.2</span></div>
+    <p class="ci-insight">The broad NYSE closed above its 20-day midline (23,877), the level last week's report said would restore the short-term trend. It lost only 0.14% on Friday while the Nasdaq-100 fell 2.6%. The broad market is carrying more of the load than mega-cap tech.</p>
+    <div class="ci-watch"><b>Watch next</b>Holding above about 23,880. The upper band (about 24,900) is the next test.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-indexes">
+  <div class="ci-img"><img src="img/2026-12-04/indexes.jpg" alt="$NDX · $SPX · IWM · $VIX — CandleGlance chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">10</span><h3>$NDX · $SPX · IWM · $VIX — CandleGlance</h3><span class="ci-sig neu">Neutral</span></div>
+    <div class="ci-stats"><span class="chip">$NDX 26,895 −2.59%</span><span class="chip">$SPX 7,297 −1.47%</span><span class="chip">IWM 275.80 −0.33%</span><span class="chip">$VIX 21.67 +17.4%</span></div>
+    <p class="ci-insight">Friday knocked $NDX and $SPX back to their 20-day averages, and both remain below their falling 50-day averages. IWM is the strongest of the three, holding above its 20-day and at its 50-day. VIX bounced off 18.5 but is still under its 20-day average.</p>
+    <div class="ci-watch"><b>Watch next</b>The S&P holding its 20-day (about 7,300) while IWM clears its 50-day would confirm the rotation. Losing the 20-day on both large-cap indexes would mean a retest.</div>
+  </div>
+</article>
+<article class="ci-card wide" id="ci-sectors">
+  <div class="ci-img"><img src="img/2026-12-04/sectors.jpg" alt="S&P Sector ETFs — CandleGlance chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">11</span><h3>S&P Sector ETFs — CandleGlance</h3><span class="ci-sig bull">Bullish</span></div>
+    <div class="ci-stats"><span class="chip">7 of 11 above 50-day (was 6)</span><span class="chip">XLI +3.07% wk (leader)</span><span class="chip">XLK −3.76% Fri, below 20 & 50</span><span class="chip">XLV +1.57% Fri</span></div>
+    <p class="ci-insight">Seven sectors are above their 50-day averages. Industrials, Staples, Health Care, Utilities, Real Estate, Materials and Discretionary are all in uptrends. Industrials led the week, and Health Care rose on Friday while Technology fell 3.8%. Technology and Energy remain the weak spots, and Financials slipped back to their 50-day average.</p>
+    <div class="ci-watch"><b>Watch next</b>Technology holding above its November low (about 155) matters most. If cyclicals keep leading while tech lags, the rotation is healthy rather than risk-off.</div>
+  </div>
+</article>
+</div>
+<div class="ci-group"><div class="ci-group-h"><span>Fear & Sentiment</span><em>How scared is the crowd?</em></div>
+<article class="ci-card" id="ci-vix">
+  <div class="ci-img"><img src="img/2026-12-04/vix.jpg" alt="$VIX — Volatility Index chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">12</span><h3>$VIX — Volatility Index</h3><span class="ci-sig neu">Neutral</span></div>
+    <div class="ci-stats"><span class="chip">Close 21.67 (+17.4%)</span><span class="chip">Low 18.98 · High 22.42</span><span class="chip">BB 14.10 / 23.13 / 32.15</span><span class="chip">RSI 49.6</span></div>
+    <p class="ci-insight">VIX closed at 18.46 on Thursday, then jumped 3.2 points on Friday's AI selloff. It is still below its 20-day midline, and the curve stayed in contango (VIX/VIX3M 0.96). Realized volatility (31%) is still well above implied, so options remain cheap relative to recent moves.</p>
+    <div class="ci-watch"><b>Watch next</b>A close above about 23 (the midline) would put the fear-climax low in question. A close below 18 would mark a full return to normal.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-cpce">
+  <div class="ci-img"><img src="img/2026-12-04/cpce.jpg" alt="$CPCE — Equity Put/Call Ratio chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">13</span><h3>$CPCE — Equity Put/Call Ratio</h3><span class="ci-sig neu">Neutral</span></div>
+    <div class="ci-stats"><span class="chip">0.64 EOD</span><span class="chip">Δ +0.17</span><span class="chip">BB 0.46 / 0.63 / 0.79</span></div>
+    <p class="ci-insight">Equity put buying picked up on Friday, from 0.47 to 0.64, unwinding last week's call-buying spree. That leaves the ratio near the middle of its range, neither complacent nor fearful. ThinkorSwim showed 0.79 for $CPCE; StockCharts' end-of-day value is the official one used here.</p>
+    <div class="ci-watch"><b>Watch next</b>A spike above 0.80 into the Fed would be a contrarian buy setup. A drop back toward 0.45 would flag froth.</div>
+  </div>
+</article>
+<article class="ci-card" id="ci-fear-greed">
+  <div class="ci-img"><img src="img/2026-12-04/fear-greed.jpg" alt="CNN Fear & Greed Index chart"></div>
+  <div class="ci-body">
+    <div class="ci-head"><span class="ci-num">14</span><h3>CNN Fear & Greed Index</h3><span class="ci-sig neu">Neutral</span></div>
+    <div class="ci-stats"><span class="chip">39.83</span><span class="chip">Prior 41.94</span><span class="chip">Fear (25–44)</span></div>
+    <p class="ci-insight">Sentiment climbed out of extreme fear, from 24.9 to the low 40s, and held near 40 despite Friday's selloff. That removes the contrarian tailwind of the washout, but sentiment is still far from greed. There is room for further gains before the crowd is crowded.</p>
+    <div class="ci-watch"><b>Watch next</b>Readings above 55 with breadth confirming would mean the recovery is mature. A drop back under 25 would signal another retest.</div>
+  </div>
+</article>
+</div>
+  <h2>Breadth Scorecard</h2>
+  <table class="zones-table">
+    <thead><tr><th>Signal</th><th>Reading</th><th>Score</th></tr></thead>
+    <tbody>
+<tr><td>$NYSI daily</td><td>−433.13, rising (+24.80) and above its 50-day MA (−560.29)</td><td class="sig-bull">+1</td></tr>
+<tr><td>$NYSI weekly</td><td>Below 50- and 200-week MA; first weekly gain (+151.93)</td><td class="sig-bear">-1</td></tr>
+<tr><td>$NYHL</td><td>−17, up 46; negative but holding near zero</td><td class="sig-neu">0</td></tr>
+<tr><td>$BPSPX</td><td>61.60, X column (status Bear Correction)</td><td class="sig-bull">+1</td></tr>
+<tr><td>$BPNYA</td><td>48.12, X column; Bear Correction (was Bear Confirmed)</td><td class="sig-bull">+1</td></tr>
+<tr><td>$BPNDX</td><td>70.00, O column after reversing from 76</td><td class="sig-bear">-1</td></tr>
+<tr><td>$SPX P&amp;F signal</td><td>Double Top Breakout (Nov 27) still active</td><td class="sig-bull">+1</td></tr>
+<tr><td>% above 50-day</td><td>38.4% (between 30% and 50%)</td><td class="sig-neu">0</td></tr>
+<tr><td>VIX / VIX3M</td><td>Contango 0.9614, but VIX 21.67 &gt; 20</td><td class="sig-neu">0</td></tr>
+<tr><td>$CPCE + Fear &amp; Greed</td><td>0.64 (neutral) and F&amp;G 39.83 (fear, not extreme)</td><td class="sig-neu">0</td></tr>
+<tr><td><strong>Total (10 of 10 scored)</strong></td><td><strong>Regime: Improving (was +1)</strong></td><td class="sig-bull"><strong>+2</strong></td></tr>
+
+    </tbody>
+  </table>
+  <p>Five signals are positive, three neutral and two negative. A total of +2 (from +1 last week and −8 two weeks ago) keeps the market in the <span class="hl-green">Improving</span> regime (+1 to +4). The gains came from $NYSI daily crossing its 50-day average and $BPNYA leaving Bear Confirmed. $BPNDX's reversal from 76 cost a point. Reaching Healthy (+5) needs the slow gauges: $NYSI weekly above its average, NH-NL turning positive, and more than half of stocks above their 50-day.</p>
+
+  <h2>Chart 1 — Breadth Holds Its Rebound</h2>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 800 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Percent of US stocks above 50 and 200 day averages, Oct 30 to Dec 4, holding the rebound at 38.4 and 34.7 percent">
+      <style>
+        .t{font-family:'DM Sans',sans-serif;fill:#6b7fa3;font-size:12px}
+        .d{font-family:'DM Sans',sans-serif;fill:#dce8f5;font-size:13px;font-weight:500}
+        .v{font-family:'Syne',sans-serif;font-weight:700;font-size:12.5px;paint-order:stroke;stroke:#111622;stroke-width:5px;stroke-linejoin:round}
+      </style>
+      <g stroke="#1e2a40" stroke-width="1"><line x1="55" y1="50" x2="765" y2="50"/><line x1="55" y1="84" x2="765" y2="84"/><line x1="55" y1="118" x2="765" y2="118"/><line x1="55" y1="152" x2="765" y2="152"/><line x1="55" y1="186" x2="765" y2="186"/><line x1="55" y1="220" x2="765" y2="220"/></g>
+      <g class="t" text-anchor="end"><text x="48" y="54">45%</text><text x="48" y="88">40%</text><text x="48" y="122">35%</text><text x="48" y="156">30%</text><text x="48" y="190">25%</text><text x="48" y="224">20%</text></g>
+      <polyline points="90,90.8 218,101.0 346,89.4 474,167.0 602,117.3 730,120.0" fill="none" stroke="#2979ff" stroke-width="2.5"/>
+      <polyline points="90,100.3 218,90.8 346,74.5 474,200.3 602,96.9 730,94.9" fill="none" stroke="#00d4a0" stroke-width="2.5"/>
+      <g fill="#2979ff"><circle cx="90" cy="90.8" r="4.5"/><circle cx="218" cy="101.0" r="4.5"/><circle cx="346" cy="89.4" r="4.5"/><circle cx="474" cy="167.0" r="4.5"/><circle cx="602" cy="117.3" r="4.5"/><circle cx="730" cy="120.0" r="4.5"/></g><g fill="#00d4a0"><circle cx="90" cy="100.3" r="4.5"/><circle cx="218" cy="90.8" r="4.5"/><circle cx="346" cy="74.5" r="4.5"/><circle cx="474" cy="200.3" r="4.5"/><circle cx="602" cy="96.9" r="4.5"/><circle cx="730" cy="94.9" r="4.5"/></g>
+      <g class="v" style="fill:#2979ff" text-anchor="middle"><text x="90" y="78.8">39.0%</text><text x="218" y="124.0">37.5%</text><text x="346" y="112.4">39.2%</text><text x="474" y="155.0">27.8%</text><text x="602" y="140.3">35.1%</text><text x="730" y="143.0">34.7%</text></g>
+      <g class="v" style="fill:#00d4a0" text-anchor="middle"><text x="90" y="123.3">37.6%</text><text x="218" y="78.8">39.0%</text><text x="346" y="62.5">41.4%</text><text x="474" y="223.3">22.9%</text><text x="602" y="84.9">38.1%</text><text x="730" y="82.9">38.4%</text></g>
+      <g text-anchor="middle"><text x="90" y="244" class="d">Oct 30</text><text x="218" y="244" class="d">Nov 6</text><text x="346" y="244" class="d">Nov 13</text><text x="474" y="244" class="d">Nov 20</text><text x="602" y="244" class="d">Nov 27</text><text x="730" y="244" class="d">Dec 4</text><text x="90" y="262" class="t" style="fill:#ff4f5e">/NQ 28,543</text><text x="218" y="262" class="t" style="fill:#ff4f5e">/NQ 27,108</text><text x="346" y="262" class="t" style="fill:#00d4a0">/NQ 27,927</text><text x="474" y="262" class="t" style="fill:#ff4f5e">/NQ 25,291</text><text x="602" y="262" class="t" style="fill:#00d4a0">/NQ ≈26.7k</text><text x="730" y="262" class="t" style="fill:#00d4a0">/NQ 26,925</text></g>
+      <rect x="380" y="18" width="12" height="12" rx="2" fill="#2979ff"/><text x="398" y="29" class="t">% above 200-day</text>
+      <rect x="530" y="18" width="12" height="12" rx="2" fill="#00d4a0"/><text x="548" y="29" class="t">% above 50-day</text>
+    </svg>
+    <div class="chart-caption">Figure 1: Share of US stocks above their 50- and 200-day moving averages over six weekly check-ins, with Nasdaq-100 futures (/NQ, Dec) beneath each date. Both readings held near last week's levels despite Friday's selloff. The Nov 27 /NQ value is approximate (watchlist column truncated that week).</div>
+  </div>
+
+  <h2>Chart 2 — Volatility Curve Back in Normal Shape</h2>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Volatility term structure Nov 27 vs Dec 4: VIX1D 25.55 to 21.00, VIX 23.81 to 21.67, VIX3M 23.82 to 22.54, December VIX future 22.95 to 20.71">
+      <style>
+        .t{font-family:'DM Sans',sans-serif;fill:#6b7fa3;font-size:12px}
+        .d{font-family:'DM Sans',sans-serif;fill:#dce8f5;font-size:13px;font-weight:500}
+        .v{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;paint-order:stroke;stroke:#111622;stroke-width:4px}
+      </style>
+      <line x1="60" y1="240" x2="770" y2="240" stroke="#6b7fa3" stroke-width="1"/>
+      <line x1="60" y1="130.0" x2="770" y2="130.0" stroke="#f0b429" stroke-width="1" stroke-dasharray="5 4" opacity=".7"/>
+      <text x="768" text-anchor="end" y="125.0" class="t" style="fill:#f0b429;font-size:11px">VIX 20</text>
+      <rect x="92" y="99.5" width="54" height="140.5" rx="4" fill="#2979ff" opacity=".55"/><rect x="154" y="124.5" width="54" height="115.5" rx="4" fill="#00d4a0"/><text x="119" y="91.5" class="v" text-anchor="middle" style="fill:#7fb0ff">25.55</text><text x="181" y="116.5" class="v" text-anchor="middle" style="fill:#00d4a0">21.00</text><text x="150" y="260" class="d" text-anchor="middle">VIX1D</text><text x="150" y="278" class="t" text-anchor="middle">1 day</text><rect x="262" y="109.0" width="54" height="131.0" rx="4" fill="#2979ff" opacity=".55"/><rect x="324" y="120.8" width="54" height="119.2" rx="4" fill="#00d4a0"/><text x="289" y="101.0" class="v" text-anchor="middle" style="fill:#7fb0ff">23.81</text><text x="351" y="112.8" class="v" text-anchor="middle" style="fill:#00d4a0">21.67</text><text x="320" y="260" class="d" text-anchor="middle">VIX</text><text x="320" y="278" class="t" text-anchor="middle">30 days</text><rect x="432" y="109.0" width="54" height="131.0" rx="4" fill="#2979ff" opacity=".55"/><rect x="494" y="116.0" width="54" height="124.0" rx="4" fill="#00d4a0"/><text x="459" y="101.0" class="v" text-anchor="middle" style="fill:#7fb0ff">23.82</text><text x="521" y="108.0" class="v" text-anchor="middle" style="fill:#00d4a0">22.54</text><text x="490" y="260" class="d" text-anchor="middle">VIX3M</text><text x="490" y="278" class="t" text-anchor="middle">3 months</text><rect x="602" y="113.8" width="54" height="126.2" rx="4" fill="#2979ff" opacity=".55"/><rect x="664" y="126.1" width="54" height="113.9" rx="4" fill="#00d4a0"/><text x="629" y="105.8" class="v" text-anchor="middle" style="fill:#7fb0ff">22.95</text><text x="691" y="118.1" class="v" text-anchor="middle" style="fill:#00d4a0">20.71</text><text x="660" y="260" class="d" text-anchor="middle">/VX Dec</text><text x="660" y="278" class="t" text-anchor="middle">Dec expiry</text>
+      <rect x="560" y="14" width="12" height="12" rx="2" fill="#2979ff" opacity=".55"/><text x="578" y="25" class="t">Nov 27</text>
+      <rect x="650" y="14" width="12" height="12" rx="2" fill="#00d4a0"/><text x="668" y="25" class="t">Dec 4</text>
+    </svg>
+    <div class="chart-caption">Figure 2: Volatility term structure at the Nov 27 and Dec 4 closes. Every tenor fell on the week, and the curve now slopes upward (VIX1D 21.00 &lt; VIX 21.67 &lt; VIX3M 22.54), normal contango. December VIX futures (20.71) price a calmer month than spot.</div>
+  </div>
+
+  <h2>Chart 3 — Rotation Under a Flat Index</h2>
+  <div class="chart-wrap">
+    <svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="S&amp;P sector ETF weekly returns, Nov 30 to Dec 4 2026: Industrials led at +3.07 percent, Financials lagged at -1.24 percent">
+      <style>
+        .s{font-family:'DM Sans',sans-serif;fill:#dce8f5;font-size:12.5px}
+        .v{font-family:'Syne',sans-serif;font-weight:700;font-size:12px}
+        .t{font-family:'DM Sans',sans-serif;fill:#6b7fa3;font-size:12px}
+      </style>
+      <line x1="330" y1="24" x2="330" y2="285" stroke="#6b7fa3" stroke-width="1"/>
+      <text x="322.0" y="43" class="s" text-anchor="end">Industrials XLI</text><rect x="330.0" y="30" width="291.6" height="17" rx="3" fill="#00d4a0"/><text x="627.6" y="43" class="v" text-anchor="start" style="fill:#00d4a0">+3.07%</text><text x="322.0" y="66" class="s" text-anchor="end">Energy XLE</text><rect x="330.0" y="53" width="190.9" height="17" rx="3" fill="#00d4a0"/><text x="527.0" y="66" class="v" text-anchor="start" style="fill:#00d4a0">+2.01%</text><text x="322.0" y="89" class="s" text-anchor="end">Utilities XLU</text><rect x="330.0" y="76" width="147.2" height="17" rx="3" fill="#00d4a0"/><text x="483.2" y="89" class="v" text-anchor="start" style="fill:#00d4a0">+1.55%</text><text x="322.0" y="112" class="s" text-anchor="end">Materials XLB</text><rect x="330.0" y="99" width="79.8" height="17" rx="3" fill="#00d4a0"/><text x="415.8" y="112" class="v" text-anchor="start" style="fill:#00d4a0">+0.84%</text><text x="322.0" y="135" class="s" text-anchor="end">Health Care XLV</text><rect x="330.0" y="122" width="60.8" height="17" rx="3" fill="#00d4a0"/><text x="396.8" y="135" class="v" text-anchor="start" style="fill:#00d4a0">+0.64%</text><text x="322.0" y="158" class="s" text-anchor="end">Comm. Services XLC</text><rect x="330.0" y="145" width="48.5" height="17" rx="3" fill="#00d4a0"/><text x="384.4" y="158" class="v" text-anchor="start" style="fill:#00d4a0">+0.51%</text><text x="322.0" y="181" class="s" text-anchor="end">Real Estate XLRE</text><rect x="330.0" y="168" width="47.5" height="17" rx="3" fill="#00d4a0"/><text x="383.5" y="181" class="v" text-anchor="start" style="fill:#00d4a0">+0.50%</text><text x="322.0" y="204" class="s" text-anchor="end">Technology XLK</text><rect x="330.0" y="191" width="38.9" height="17" rx="3" fill="#00d4a0"/><text x="374.9" y="204" class="v" text-anchor="start" style="fill:#00d4a0">+0.41%</text><text x="338" y="227" class="s">Discretionary XLY</text><rect x="328.1" y="214" width="2.0" height="17" rx="3" fill="#ff4f5e"/><text x="322.1" y="227" class="v" text-anchor="end" style="fill:#ff4f5e">−0.02%</text><text x="338" y="250" class="s">Staples XLP</text><rect x="324.3" y="237" width="5.7" height="17" rx="3" fill="#ff4f5e"/><text x="318.3" y="250" class="v" text-anchor="end" style="fill:#ff4f5e">−0.06%</text><text x="338" y="273" class="s">Financials XLF</text><rect x="212.2" y="260" width="117.8" height="17" rx="3" fill="#ff4f5e"/><text x="206.2" y="273" class="v" text-anchor="end" style="fill:#ff4f5e">−1.24%</text>
+      <text x="400" y="294" class="t" text-anchor="middle">Weekly % change, Nov 30 – Dec 4 · S&amp;P 500 −0.01%</text>
+    </svg>
+    <div class="chart-caption">Figure 3: Weekly change of the 11 S&amp;P sector ETFs. Industrials, Energy and Utilities led; Financials lagged. Eight of 11 sectors rose even though the S&amp;P 500 was flat, because Microsoft and Nvidia fell.</div>
+  </div>
+
+  <h2>Six-Week Internals Trend</h2>
+  <table class="zones-table">
+    <thead><tr><th>Gauge</th><th>Oct 30</th><th>Nov 6</th><th>Nov 13</th><th>Nov 20</th><th>Nov 27</th><th>Dec 4</th></tr></thead>
+    <tbody>
+      <tr><td>% &gt; 50-day</td><td class="price-cell">37.6%</td><td class="price-cell">39.0%</td><td class="price-cell">41.4%</td><td class="price-cell">22.9%</td><td class="price-cell">38.1%</td><td class="price-cell" style="color:var(--accent)">38.4%</td></tr>
+      <tr><td>% &gt; 200-day</td><td class="price-cell">39.0%</td><td class="price-cell">37.5%</td><td class="price-cell">39.2%</td><td class="price-cell">27.8%</td><td class="price-cell">35.1%</td><td class="price-cell" style="color:var(--red)">34.7%</td></tr>
+      <tr><td>Composite (pctile)</td><td class="price-cell">33</td><td class="price-cell">51</td><td class="price-cell">41</td><td class="price-cell">19</td><td class="price-cell">49</td><td class="price-cell" style="color:var(--red)">41</td></tr>
+      <tr><td>/NQ (Dec)</td><td class="price-cell">28,543</td><td class="price-cell">27,108</td><td class="price-cell">27,927</td><td class="price-cell">25,291</td><td class="price-cell">≈26.7k</td><td class="price-cell" style="color:var(--accent)">26,925</td></tr>
+      <tr><td>/ES (Dec)</td><td class="price-cell">7,615</td><td class="price-cell">7,404</td><td class="price-cell">7,561</td><td class="price-cell">6,967</td><td class="price-cell">≈7.31k</td><td class="price-cell">n/p</td></tr>
+      <tr><td>/RTY (Dec)</td><td class="price-cell">2,822</td><td class="price-cell">2,761</td><td class="price-cell">2,791</td><td class="price-cell">2,600</td><td class="price-cell">≈2.74k</td><td class="price-cell">n/p</td></tr>
+      <tr><td>VIX</td><td class="price-cell">19.42</td><td class="price-cell">25.64</td><td class="price-cell">19.30</td><td class="price-cell">35.89</td><td class="price-cell">23.81</td><td class="price-cell" style="color:var(--accent)">21.67</td></tr>
+      <tr><td>VIX1D</td><td class="price-cell">19.33</td><td class="price-cell">28.73</td><td class="price-cell">18.63</td><td class="price-cell">51.34</td><td class="price-cell">25.55</td><td class="price-cell" style="color:var(--accent)">21.00</td></tr>
+      <tr><td>VVIX</td><td class="price-cell">106.43</td><td class="price-cell">121.94</td><td class="price-cell">101.53</td><td class="price-cell">138.03</td><td class="price-cell">≈107</td><td class="price-cell" style="color:var(--accent)">101.44</td></tr>
+      <tr><td>SKEW</td><td class="price-cell">149.76</td><td class="price-cell">153.55</td><td class="price-cell">147.14</td><td class="price-cell">138.84</td><td class="price-cell">≈145</td><td class="price-cell" style="color:var(--red)">152.23</td></tr>
+      <tr><td>Equity P/C ($CPCE, TOS)</td><td class="price-cell">0.83</td><td class="price-cell">0.71</td><td class="price-cell">0.76</td><td class="price-cell">1.02</td><td class="price-cell">0.65</td><td class="price-cell">0.79</td></tr>
+      <tr><td>Index P/C ($CPCI)</td><td class="price-cell">1.03</td><td class="price-cell">1.25</td><td class="price-cell">0.94</td><td class="price-cell">1.30</td><td class="price-cell">≈1.03</td><td class="price-cell">1.10</td></tr>
+      <tr><td>Transports ($DJT)</td><td class="price-cell">20,329</td><td class="price-cell">19,775</td><td class="price-cell">20,594</td><td class="price-cell">19,625</td><td class="price-cell">≈20.4k</td><td class="price-cell" style="color:var(--accent)">21,175</td></tr>
+
+    </tbody>
+  </table>
+  <p class="source">Nov 27 futures, VVIX, SKEW, $CPCI and $DJT are approximate (watchlist column truncated that week). Dec 4 /ES and /RTY were below the visible part of the watchlist screenshot, so they are not shown.</p>
+
+  <h2>Breadth Read</h2>
+  <ul class="bullets">
+    <li><strong>Gains held, not extended:</strong> % above 50-day 38.4% (32nd percentile) and % above 200-day 34.7% (22nd) are essentially unchanged on the week. The McClellan Oscillator is +27 (77th percentile).</li>
+    <li><strong>Summation turning:</strong> thetrading.tools' NYSE Summation improved from −511 to −359 (17th percentile); StockCharts' ratio-adjusted $NYSI improved from −585 to −433 and crossed above its 50-day average.</li>
+    <li><strong>Lows fading:</strong> the 10-day NH-NL improved from the 4th to the 17th percentile (−3.9%), and $NYHL ended at −17, so new lows are no longer piling up.</li>
+    <li><strong>Equal weight at extremes:</strong> equal weight has beaten cap weight by 6.2 points over three months, the 99th percentile. Leadership has rotated decisively away from mega-cap tech.</li>
+    <li><strong>Large caps lead, small and Nasdaq lag on breadth:</strong> composite percentile 57 for S&amp;P 500 members, 40 for Nasdaq-100 members, 33 for small caps and 32 for all Nasdaq-listed stocks.</li>
+    <li><strong>Mid-week strength:</strong> on an average day 52% of S&amp;P 500 stocks rose: 44% in the first half of the week and 57% in the second half.</li>
+  </ul>
+
+  <h2>Volatility — Calmer Curve, Jumpy Friday</h2>
+  <table class="zones-table">
+    <thead><tr><th>Gauge</th><th>Reading</th><th>What It Says</th><th>Tone</th></tr></thead>
+    <tbody>
+      <tr><td>VIX</td><td class="price-cell">21.67</td><td>Down from 23.81 on the week but up 3.21 on Friday from 18.46. 78th percentile over 16 years, still in the 20–30 zone.</td><td class="priority-med">Elevated</td></tr>
+      <tr><td>VIX1D</td><td class="price-cell">21.00</td><td>Below VIX for the first time since the selloff: no next-day panic premium.</td><td class="priority-high">Normal</td></tr>
+      <tr><td>VIX / VIX3M</td><td class="price-cell">0.9614</td><td>Contango, day 6. The Nov 17–25 inversion (peak 1.16) has fully unwound.</td><td class="priority-high">Healthy</td></tr>
+      <tr><td>Realized vs implied</td><td class="price-cell">31.1% vs 21.7</td><td>One-month realized volatility runs 9.4 points above VIX. Options are pricing a calmer market than recent moves.</td><td class="priority-cond" style="color:var(--red)">Underpriced?</td></tr>
+      <tr><td>VVIX</td><td class="price-cell">101.44</td><td>Down from ≈107; demand for VIX calls is subdued.</td><td class="priority-high">Calm</td></tr>
+      <tr><td>SKEW</td><td class="price-cell">152.23</td><td>Up from ≈145. Tail hedging is rising while at-the-money volatility falls, a familiar pattern before macro events.</td><td class="priority-cond">Watch</td></tr>
+      <tr><td>Put/call</td><td class="price-cell">0.64 EOD</td><td>StockCharts' official equity ratio rose from 0.47 to 0.64 on Friday. Watchlist: equity 0.79, total 0.93, index 1.10.</td><td class="priority-med">Neutral</td></tr>
+      <tr><td>Fear &amp; Greed</td><td class="price-cell">39.83</td><td>Out of extreme fear (was 24.89) and steady through Friday's drop.</td><td class="priority-med">Fear</td></tr>
+    </tbody>
+  </table>
+  <p>Last week's report called the VIX/VIX3M inversion a likely low, and two weeks on the setup is following the historical pattern: SPY's median return one month after an inversion is <span class="hl-green">+2.54%</span> (positive 74% of the time). The concern now is the gap between realized volatility (31%) and VIX (21.7), together with SKEW rising to 152. Traders are buying tail protection into the Fed meeting even as headline volatility eases.</p>
+
+  <h2>Macro &amp; Drivers</h2>
+  <table class="zones-table">
+    <thead><tr><th>Driver</th><th>Detail</th><th>Tone</th></tr></thead>
+    <tbody>
+      <tr><td>Fed, Dec 9</td><td>Final 2026 decision with a new dot plot. Kalshi puts a quarter-point hike at 97% (last trade Dec 4). A hike would take the target range to 4.00–4.25%.</td><td class="priority-cond" style="color:var(--red)">Hawkish</td></tr>
+      <tr><td>Jobs</td><td>November payrolls fell by 6,000 after a 144,000 gain the month before; unemployment slipped to 4.0% from 4.1%. Bloomberg reported the data pared hike bets.</td><td class="priority-cond">Mixed</td></tr>
+      <tr><td>AI trade</td><td>WSJ: OpenAI's annualized revenue flat at about $50B for two months after a weak GPT-6.2 launch, against about $750B of computing commitments. Chips −6.4% Friday (+1.9% on the week); Microsoft and Nvidia lost about $600B.</td><td class="priority-cond" style="color:var(--red)">Risk</td></tr>
+      <tr><td>Yields</td><td>10-year 5.01% (from 5.08%), 2-year 4.79% (from 4.86%).</td><td class="priority-med">Easing</td></tr>
+      <tr><td>Dollar</td><td>DXY 104.95, little changed on the week.</td><td class="priority-med">Firm</td></tr>
+      <tr><td>Rotation</td><td>Equal-weight S&amp;P +0.7%, mid-cap growth +3.1%, Industrials +3.07% (up 10% for the year). Transports ($DJT) 21,175, the highest of the six weekly check-ins.</td><td class="priority-high">Supportive</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Scenarios for Next Week</h2>
+  <table class="zones-table">
+    <thead><tr><th>Scenario</th><th>Trigger</th><th>What It Implies</th><th>Bias</th></tr></thead>
+    <tbody>
+      <tr><td>Fed relief rally</td><td class="price-cell">Hike as expected, softer dots; S&amp;P closes above 7,450–7,500</td><td>Clears the P&amp;F resistance line; objective 8,249 and a Bull Confirmed $BPSPX come into play.</td><td class="priority-high">Bullish</td></tr>
+      <tr><td>Rotation grind</td><td class="price-cell">S&amp;P holds 7,250–7,300, tech lags, equal weight leads</td><td>Breadth keeps improving under a flat index; scorecard drifts toward +4.</td><td class="priority-med">Constructive</td></tr>
+      <tr><td>AI-led retest</td><td class="price-cell">S&amp;P below 7,150; $BPNDX below 60; VIX above 23</td><td>P&amp;F columns reverse; a retest of the 6,900–7,000 lows becomes likely.</td><td class="priority-cond" style="color:var(--red)">Bearish</td></tr>
+    </tbody>
+  </table>
+
+  <hr class="divider">
+
+  <h2>Summary &amp; Actionable Conclusions</h2>
+  <div class="summary-grid">
+    <div class="sum-card green">
+      <div class="sc-title">Rebound Held</div>
+      <p>The S&amp;P was flat, giving back none of last week's 5.6% gain on net. Breadth held steady and the scorecard rose to +2 (Improving).</p>
+    </div>
+    <div class="sum-card green">
+      <div class="sc-title">Confirmations</div>
+      <p>$NYSI is above its 50-day average with its first weekly gain since the selloff, $NDX broke out on P&amp;F, $BPNYA left Bear Confirmed, and $NYA is above its 20-day midline.</p>
+    </div>
+    <div class="sum-card red">
+      <div class="sc-title">Tech Is the Weak Link</div>
+      <p>$BPNDX reversed down from 76 (bear alert), XLK fell 3.8% on Friday, and the AI-revenue story hit chips.</p>
+    </div>
+    <div class="sum-card gold">
+      <div class="sc-title">Hedging Into the Fed</div>
+      <p>SKEW is up to 152 and realized volatility runs 9 points above VIX. A 25 bp hike is nearly fully priced for Dec 9.</p>
+    </div>
+    <div class="sum-card blue">
+      <div class="sc-title">Levels</div>
+      <p>Resistance at 7,450–7,500 (P&amp;F resistance line, 50-day average). Support at 7,250 (P&amp;F reversal point), then 7,150 and 7,000.</p>
+    </div>
+    <div class="sum-card gold">
+      <div class="sc-title">Plan</div>
+      <p>Stay constructive and favor the rotation (industrials, health care, equal weight) over mega-cap tech. Respect a close below 7,150 into or after the Fed.</p>
+    </div>
+  </div>
+
+  <p class="source">Data: breadth composite, McClellan, NH-NL, bullish percent, 50/200-day readings and equal-weight stats from thetrading.tools (Dec 4 close); VIX term structure, forward returns, VIX percentile and realized volatility from thetrading.tools; index closes and weekly returns from STL.News and Marius Čiuželis; OpenAI, chips and payrolls from Marius Čiuželis and Current Logic; sector returns, participation and yields from Current Logic; equal weight and mega-cap losses from Atrani Capital; Fed odds from Kalshi via FourWeekMBA; FazDane chart set ($NYSI, $NYHL, $VIX, $CPCE, $BPSPX, $BPNDX, $BPNYA, $SPX/$NDX P&amp;F, $NYA, CandleGlance) from StockCharts and CNN Fear &amp; Greed from MacroMicro, captured at the Dec 4 close; futures, VIX1D, VVIX, SKEW, watchlist put/call, $DJT and $DXY from FazDane's ThinkorSwim watchlist.</p>
+
+  <div class="disclaimer">
+    <p><strong>DISCLAIMER:</strong> This analysis is produced by FazDane Analytics for informational and educational purposes only. It does not constitute financial advice, an offer to buy or sell securities, or a solicitation. Futures and options trading involve substantial risk of loss. Past performance is not indicative of future results. Always conduct your own due diligence and consult a licensed financial professional before making investment decisions.</p>
+  </div>
+
+  <div class="footer">FazDane Analytics · <span>©</span> 2026</div>
+
+</div>
+</body>
+</html>
+
