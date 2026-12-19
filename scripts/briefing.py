@@ -2,6 +2,7 @@ from email.utils import parsedate_to_datetime
 from html import escape
 from xml.etree import ElementTree
 
+import csv
 import json
 import math
 import re
@@ -13,6 +14,8 @@ from zoneinfo import ZoneInfo
 
 SECTORS = "XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY".split()
 MAG = "NVDA MSFT META AMZN GOOGL AAPL TSLA".split()
+VIX_CSV = "https://cdn-api.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv"
+VIX_SOURCE = "https://www.cboe.com/tradable-products/vix/vix-historical-data"
 
 
 def quote(symbol):
@@ -49,11 +52,38 @@ def releases(today):
     return "".join(items[:5]) or "<p>Unverified · no recent Federal Reserve releases available.</p>"
 
 
-def regime(today, momentum, sectors, vix):
+def cboe_vix_close(session):
+    """Use the official close for exactly the SPY session, never a prior close."""
+    if session is None:
+        return None
+    try:
+        feed = subprocess.check_output(
+            ["curl", "-fsSL", "--max-time", "15", VIX_CSV], text=True
+        )
+    except (OSError, subprocess.SubprocessError, UnicodeError) as error:
+        print(f"Cboe VIX history unavailable: {error}")
+        return None
+
+    for row in csv.DictReader(feed.splitlines()):
+        if row.get("DATE") != session.strftime("%m/%d/%Y"):
+            continue
+        try:
+            close = float(row["CLOSE"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        return (session, close) if math.isfinite(close) and close > 0 else None
+    return None
+
+
+def regime(momentum, sectors, vix):
     spy = next((row for row in momentum if row[1] == "SPY"), None)
     aligned = [row for row in sectors if spy and row[2] == spy[2]]
-    if not spy or len(aligned) != len(SECTORS) or not vix or not 0 <= (today - vix[0]).days <= 7:
-        return None, "UNVERIFIED", "Insufficient dated SPY, sector or VIX observations.", "muted"
+    if not spy:
+        return None, "UNVERIFIED", "Insufficient SPY data for a five-session return.", "muted"
+    if not vix or vix[0] != spy[2]:
+        return None, "UNVERIFIED", f"No verified Cboe VIX close for the SPY session on {spy[2]}.", "muted"
+    if len(aligned) != len(SECTORS):
+        return None, "UNVERIFIED", "Sector closes do not all match the SPY session.", "muted"
     change, _, close_day = spy
     rising = sum(row[0] > 0 for row in aligned)
     trend = min(100, max(0, 50 + 10 * change))
@@ -63,7 +93,7 @@ def regime(today, momentum, sectors, vix):
     label, color = ("RISK-OFF · DEFENSIVE", "red") if score < 40 else (
         ("RISK-ON · CONSTRUCTIVE", "green") if score >= 60 else ("MIXED · NEUTRAL", "amber"))
     reading = (f"SPY {change:+.2f}% over five sessions; {rising} of 11 sectors advanced through {close_day}. "
-               f"VIX closed at {vix[1]:.2f} on {vix[0]}.")
+               f"Cboe VIX closed at {vix[1]:.2f} on {vix[0]}.")
     return score, label, reading, color
 
 
@@ -85,7 +115,7 @@ def calendar(today):
     return (rows or "<p>No upcoming BLS release verified in the next 14 days.</p>") + f'<a href="{url}">BLS release calendar</a><p>Earnings dates · unverified</p>'
 
 
-def render(today, cards, logo, disclaimer, vix=None):
+def render(today, cards, logo, disclaimer):
     weekend = today.weekday() >= 5
     edition = "Weekend" if weekend else "Weekday"
     template = "2026-11-01" if weekend else "2026-11-02"
@@ -143,12 +173,21 @@ def render(today, cards, logo, disclaimer, vix=None):
         tiles.append(f'<div class="{"tile" if weekend else "kpi"}"><span class="ticker">{symbol}</span><strong class="price">${prices[symbol][-1][1]:,.2f}</strong><span class="{tone}">{value:+.2f}%</span><small class="obs">{day}</small></div>')
     tape_html = f'<div class="{"tiles" if weekend else "kpis"}">{"".join(tiles)}</div>' + cards[0]
     rotations = moves(SECTORS, 5)
-    score, posture, reading, color = regime(today, moves(["SPY"], 5), rotations, vix)
+    spy_close = next((day for _, symbol, day in tape if symbol == "SPY"), None)
+    vix = cboe_vix_close(spy_close)
+    score, posture, reading, color = regime(moves(["SPY"], 5), rotations, vix)
     displayed = "N/V" if score is None else str(score)
     option_class = "opt" if weekend else "option unverified"
     metrics = ["Total put/call", "SPX put/call", "Equity put/call", "Ticker IV / IV rank", "Dealer gamma / GEX"]
     missing = "".join(f'<div class="{option_class}"><small>{metric}</small><strong>N/V</strong></div>' for metric in metrics)
-    options = cards[1] + f'<div class="{"optgrid" if weekend else "options"}">{missing}</div><small>N/V · dated reading unavailable</small>'
+    if vix:
+        vix_body = f"<strong>{vix[1]:.2f} points</strong><p>Source-verified · {vix[0]}</p>"
+    else:
+        reason = (f"No verified Cboe close for the SPY session on {spy_close}."
+                  if spy_close else "No verified SPY session to match.")
+        vix_body = f"<strong>Unavailable</strong><p>Unverified · {reason}</p>"
+    vix_card = f'<article><h2>Cboe volatility index</h2>{vix_body}<p><a href="{VIX_SOURCE}">Cboe · VIX history</a></p></article>'
+    options = vix_card + f'<div class="{"optgrid" if weekend else "options"}">{missing}</div><small>N/V · dated reading unavailable</small>'
     if not weekend:
         tape_html += '<div class="futures"><div class="future">Premarket futures · unverified</div></div>'
     sector = chart(rotations)
@@ -168,9 +207,9 @@ def render(today, cards, logo, disclaimer, vix=None):
         ("Options &amp; volatility", options),
         ("Top 5 trade watchlist", "<small>Conditional setups ranked by absolute five-session return</small>" + ("".join(watch) or "<p>Unverified</p>")),
         ("Next 1–20 trading days", horizons),
-        ("Macro &amp; earnings calendar", "".join(cards[2:]) + calendar(today)),
+        ("Macro &amp; earnings calendar", "".join(cards[1:]) + calendar(today)),
         ("5 market-moving headlines", "<small>Latest dated Federal Reserve releases</small>" + releases(today)),
-        ("Source &amp; method ledger", "<p>Market regime model · equal-weight average of three 0–100 components, rounded to the nearest integer. Trend = 50 + 10 × SPY five-session percentage return. Breadth = percent of the 11 sector ETFs advancing over five sessions. Volatility = 100 × (35 − VIX) / 23. Clamp each component to 0–100. Below 40 is defensive, 40–59 neutral, and 60 or higher constructive. These are model readings, not probabilities.</p><p>Dated Yahoo Finance closing prices. Bar lengths are relative to the largest absolute move in each chart. Returns use unadjusted closes. Missing instruments are excluded.</p>" + " · ".join(f'<a href="https://finance.yahoo.com/quote/{symbol}/history/">{symbol}</a>' for symbol in symbols)),
+        ("Source &amp; method ledger", "<p>Market regime model · equal-weight average of three 0–100 components, rounded to the nearest integer. Trend = 50 + 10 × SPY five-session percentage return. Breadth = percent of the 11 sector ETFs advancing over five sessions. Volatility = 100 × (35 − VIX) / 23. VIX uses the official Cboe close for the same trading session as SPY; without it the model is unscored. Clamp each component to 0–100. Below 40 is defensive, 40–59 neutral, and 60 or higher constructive. These are model readings, not probabilities.</p><p>Dated Yahoo Finance closing prices. Bar lengths are relative to the largest absolute move in each chart. Returns use unadjusted closes. Missing instruments are excluded.</p>" + " · ".join(f'<a href="https://finance.yahoo.com/quote/{symbol}/history/">{symbol}</a>' for symbol in symbols)),
     ]
     last = max((day.isoformat() for _, _, day in tape), default="unverified")
     gauge = f'background:conic-gradient(var(--{color}) {score or 0}%,#26374c 0)'

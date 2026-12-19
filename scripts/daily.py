@@ -20,10 +20,8 @@ disclaimer = re.search(r'<section class="card" aria-labelledby="disclaimer-headi
 logo = base64.b64encode(Path("assets/fazdane-logo.svg").read_bytes()).decode()
 cards = []
 verified = 0
-vix = None
 for symbol, label, unit in [
     ("NASDAQCOM", "Nasdaq Composite", "points"),
-    ("VIXCLS", "Cboe volatility index", "points"),
     ("DGS2", "2-year Treasury", "%"),
     ("DGS10", "10-year Treasury", "%"),
 ]:
@@ -45,8 +43,6 @@ for symbol, label, unit in [
         stamp = stamps[0]
         fresh = (today - stamp).days <= 7
         verified += int(fresh)
-        if symbol == 'VIXCLS' and observations[stamp] > 0:
-            vix = (stamp, observations[stamp])
         status = "Source-verified" if fresh else "Stale observation"
         history = "".join(f"<li>{day} · {observations[day]:,.2f}</li>" for day in stamps[:7])
         body = f"<strong>{observations[stamp]:,.2f} {unit}</strong><p>{status} · {stamp}</p><details><summary>Recent observations</summary><ul>{history}</ul></details>"
@@ -54,7 +50,7 @@ for symbol, label, unit in [
 if not verified:
     print("No recent dated FRED observations; rendering explicitly unverified fields")
 
-html = render(today, cards, logo, disclaimer, vix)
+html = render(today, cards, logo, disclaimer)
 # Fail visibly rather than publishing a report missing the official FazDane logo.
 if 'alt="FazDane Analytics"' not in html or 'src="data:image/svg+xml;base64,' not in html:
     raise SystemExit("Missing official FazDane Analytics logo in generated daily HTML")
